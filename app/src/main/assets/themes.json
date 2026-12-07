@@ -1,0 +1,98 @@
+[
+  {
+    "id": "midnight",
+    "name": "Midnight Pulse",
+    "background": { "type": "animated", "colors": ["#101522", "#22294B"], "animation": "lottie", "lottieRaw": "gamal_pulse" },
+    "keyBackground": "#27314A",
+    "keyText": "#F5F7FF",
+    "pressedKey": "#596DFF"
+  },
+  {
+    "id": "ocean",
+    "name": "Ocean Glass",
+    "background": { "type": "gradient", "colors": ["#075985", "#0E7490"], "animation": "gradient" },
+    "keyBackground": "#E0F2FE",
+    "keyText": "#0C3448",
+    "pressedKey": "#67E8F9"
+  },
+  {
+    "id": "emerald",
+    "name": "Emerald Garden",
+    "background": { "type": "gradient", "colors": ["#064E3B", "#166534"], "animation": "gradient" },
+    "keyBackground": "#DCFCE7",
+    "keyText": "#14532D",
+    "pressedKey": "#86EFAC"
+  },
+  {
+    "id": "rose",
+    "name": "Rose Petal",
+    "background": { "type": "solid", "colors": ["#6B2844"] },
+    "keyBackground": "#FCE7F3",
+    "keyText": "#831843",
+    "pressedKey": "#FDA4AF"
+  },
+  {
+    "id": "sunset",
+    "name": "Desert Sunset",
+    "background": { "type": "animated", "colors": ["#7C2D12", "#9A3412", "#581C87"], "animation": "gradient" },
+    "keyBackground": "#FFF1E6",
+    "keyText": "#7C2D12",
+    "pressedKey": "#FDBA74"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "background": { "type": "animated", "colors": ["#052E2B", "#164E63"], "animation": "particles" },
+    "keyBackground": "#D1FAE5",
+    "keyText": "#064E3B",
+    "pressedKey": "#5EEAD4"
+  },
+  {
+    "id": "sand",
+    "name": "Warm Sand",
+    "background": { "type": "solid", "colors": ["#A9845B"] },
+    "keyBackground": "#FFF8E7",
+    "keyText": "#49351D",
+    "pressedKey": "#E8C994"
+  },
+  {
+    "id": "lavender",
+    "name": "Lavender Dream",
+    "background": { "type": "gradient", "colors": ["#6D4C9A", "#AB7CC5"], "animation": "gradient" },
+    "keyBackground": "#F3E8FF",
+    "keyText": "#4C1D75",
+    "pressedKey": "#D8B4FE"
+  },
+  {
+    "id": "graphite",
+    "name": "Graphite",
+    "background": { "type": "solid", "colors": ["#25272B"] },
+    "keyBackground": "#41444A",
+    "keyText": "#FAFAFA",
+    "pressedKey": "#727780"
+  },
+  {
+    "id": "neon",
+    "name": "Neon Night",
+    "background": { "type": "animated", "colors": ["#10101D", "#20102C"], "animation": "particles" },
+    "keyBackground": "#29213A",
+    "keyText": "#F5D0FE",
+    "pressedKey": "#E879F9"
+  },
+  {
+    "id": "starlight",
+    "name": "Slow Starlight",
+    "background": { "type": "animated", "colors": ["#152238"], "animation": "scroll" },
+    "keyBackground": "#293B58",
+    "keyText": "#F1F5F9",
+    "pressedKey": "#94A3B8"
+  },
+  {
+    "id": "arctic",
+    "name": "Arctic Mist",
+    "background": { "type": "gradient", "colors": ["#BDE0FE", "#E0FBFC"], "animation": "gradient" },
+    "keyBackground": "#FFFFFF",
+    "keyText": "#17324D",
+    "pressedKey": "#90E0EF"
+  }
+]

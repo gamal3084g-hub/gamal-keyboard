@@ -1,0 +1,3 @@
+-keep class com.gamal.keyboard.** { *; }
+-keep class com.gamal.keyboard.R$raw { *; }
+-keep class com.airbnb.lottie.** { *; }

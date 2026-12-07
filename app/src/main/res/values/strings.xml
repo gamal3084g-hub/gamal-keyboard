@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Gamal Keyboard</string>
+    <string name="settings_title">Keyboard settings</string>
+    <string name="theme_picker_title">Choose a theme</string>
+    <string name="language_english">English</string>
+    <string name="language_arabic">العربية</string>
+</resources>
