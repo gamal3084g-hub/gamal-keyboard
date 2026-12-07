@@ -369,8 +369,10 @@ class SettingsActivity : Activity() {
 
     private fun styleDialog(dialog: AlertDialog) {
         dialog.window?.decorView?.setBackgroundColor(cardColor)
-        (dialog.findViewById<android.widget.TextView>(android.R.id.alertTitle))
-            ?.setTextColor(primaryTextColor)
+        val titleId = resources.getIdentifier("alertTitle", "id", "android")
+        if (titleId != 0) {
+            dialog.findViewById<android.widget.TextView>(titleId)?.setTextColor(primaryTextColor)
+        }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(goldColor)
         dialog.listView?.let { list ->
             list.setBackgroundColor(cardColor)
