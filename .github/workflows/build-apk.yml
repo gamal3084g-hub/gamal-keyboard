@@ -22,6 +22,8 @@ jobs:
         run: |
           if [ ! -f ./gradlew ]; then gradle wrapper; fi
           chmod +x ./gradlew
+      - name: Ensure Android SDK platform 35
+        run: yes | sdkmanager "platforms;android-35" || true
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
