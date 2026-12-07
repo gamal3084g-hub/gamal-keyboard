@@ -85,10 +85,9 @@ class ThemePickerActivity : Activity() {
             }
         }
         val preview = FrameLayout(this)
-        val background = ThemeBackgroundView(this).apply {
-            displayPreview(theme)
-        }
-        preview.addView(background, FrameLayout.LayoutParams(
+        val backgroundView: ThemeBackgroundView = ThemeBackgroundView(this)
+        backgroundView.displayPreview(theme)
+        preview.addView(backgroundView, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         ))

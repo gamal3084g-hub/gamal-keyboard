@@ -25,7 +25,18 @@ jobs:
       - name: Ensure Android SDK platform 35
         run: yes | sdkmanager "platforms;android-35" || true
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        id: build
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee build-output.txt
+      - name: Save build log on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -f build-output.txt
+          git commit -m "ci: save build log [skip ci]" || true
+          git push || true
       - uses: actions/upload-artifact@v4
         with:
           name: GamalKeyboard-apk
