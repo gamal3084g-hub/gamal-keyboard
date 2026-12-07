@@ -165,6 +165,7 @@ class GamalKeyboardService : InputMethodService(), ThemeManager.ThemeListener,
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
         labels.forEach { label -> row.addView(createKey(label), keyLayoutParams(1f)) }
         parent.addView(row, rowLayoutParams())
@@ -174,6 +175,7 @@ class GamalKeyboardService : InputMethodService(), ThemeManager.ThemeListener,
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
         row.addView(createKey("⇧", special = true), keyLayoutParams(1.35f))
         row.addView(createKey("🌐", special = true), keyLayoutParams(1.15f))
@@ -184,6 +186,7 @@ class GamalKeyboardService : InputMethodService(), ThemeManager.ThemeListener,
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
         }
         bottom.addView(createKey("☺", special = true), keyLayoutParams(1f))
         bottom.addView(createKey(",", special = true), keyLayoutParams(0.9f))

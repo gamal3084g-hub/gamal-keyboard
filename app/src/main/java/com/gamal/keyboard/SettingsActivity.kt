@@ -3,6 +3,7 @@ package com.gamal.keyboard
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -19,6 +20,12 @@ import android.widget.Switch
 import android.widget.TextView
 
 class SettingsActivity : Activity() {
+    private val backgroundColor = Color.rgb(11, 15, 26)
+    private val cardColor = Color.rgb(20, 26, 42)
+    private val goldColor = Color.rgb(212, 175, 55)
+    private val secondaryTextColor = Color.rgb(154, 164, 178)
+    private val primaryTextColor = Color.WHITE
+
     private lateinit var themeValue: TextView
     private lateinit var soundValue: TextView
     private lateinit var heightValue: TextView
@@ -38,39 +45,43 @@ class SettingsActivity : Activity() {
     }
 
     private fun buildScreen() {
-        window.statusBarColor = Color.rgb(16, 21, 34)
-        window.navigationBarColor = Color.rgb(16, 21, 34)
+        window.statusBarColor = backgroundColor
+        window.navigationBarColor = backgroundColor
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(28))
+            setBackgroundColor(backgroundColor)
         }
         val scroll = ScrollView(this).apply {
-            setBackgroundColor(Color.rgb(245, 246, 250))
+            setBackgroundColor(backgroundColor)
             addView(body)
         }
         setContentView(scroll)
 
-        body.addView(text("Gamal Keyboard", 28f, Color.rgb(23, 32, 54), bold = true))
-        body.addView(text("Make typing yours", 15f, Color.rgb(102, 112, 133)))
+        body.addView(text("Gamal Keyboard", 28f, primaryTextColor, bold = true))
+        body.addView(text("Make typing yours", 15f, secondaryTextColor))
 
         val appearance = section(body, "Appearance")
-        themeValue = text(ThemeManager.selected(this).name, 15f, Color.rgb(35, 44, 64))
+        themeValue = text(ThemeManager.selected(this).name, 15f, goldColor)
         appearance.addView(row("Keyboard theme", "Choose from 12 live previews", themeValue) {
             startActivity(Intent(this, ThemePickerActivity::class.java))
         })
 
         val heightContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(13), dp(16), dp(13))
+            setPadding(0, dp(8), 0, dp(8))
         }
         val heightHeader = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
         }
-        heightHeader.addView(text("Keyboard height", 15f, Color.rgb(35, 44, 64)), weightParams())
-        heightValue = text("", 14f, Color.rgb(89, 109, 255), bold = true)
+        heightHeader.addView(text("Keyboard height", 16f, primaryTextColor), weightParams())
+        heightValue = text("", 14f, goldColor, bold = true)
         heightHeader.addView(heightValue)
         heightContainer.addView(heightHeader)
         heightSlider = SeekBar(this).apply {
+            progressTintList = ColorStateList.valueOf(goldColor)
+            progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(57, 64, 78))
+            thumbTintList = ColorStateList.valueOf(goldColor)
             max = AppPreferences.MAX_HEIGHT_DP - AppPreferences.MIN_HEIGHT_DP
             progress = (AppPreferences.store(this@SettingsActivity)
                 .getInt(AppPreferences.KEYBOARD_HEIGHT, AppPreferences.DEFAULT_HEIGHT_DP) -
@@ -103,7 +114,7 @@ class SettingsActivity : Activity() {
         soundValue = text(soundPackName(
             preferences.getString(AppPreferences.SOUND_PACK, SoundManager.PACK_CLASSIC)
                 ?: SoundManager.PACK_CLASSIC
-        ), 15f, Color.rgb(35, 44, 64))
+        ), 15f, goldColor)
         sound.addView(row("Sound pack", "Choose a sound style", soundValue) {
             showSoundPackPicker()
         })
@@ -115,16 +126,19 @@ class SettingsActivity : Activity() {
         ))
         val vibrationContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(13), dp(16), dp(13))
+            setPadding(0, dp(8), 0, dp(8))
         }
         val vibrationHeader = LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
         }
-        vibrationHeader.addView(text("Vibration strength", 15f, Color.rgb(35, 44, 64)), weightParams())
-        vibrationValue = text("", 14f, Color.rgb(89, 109, 255), bold = true)
+        vibrationHeader.addView(text("Vibration strength", 16f, primaryTextColor), weightParams())
+        vibrationValue = text("", 14f, goldColor, bold = true)
         vibrationHeader.addView(vibrationValue)
         vibrationContainer.addView(vibrationHeader)
         vibrationSlider = SeekBar(this).apply {
+            progressTintList = ColorStateList.valueOf(goldColor)
+            progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(57, 64, 78))
+            thumbTintList = ColorStateList.valueOf(goldColor)
             max = 100
             progress = preferences.getInt(AppPreferences.VIBRATION_STRENGTH, 45).coerceIn(0, 100)
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -144,13 +158,13 @@ class SettingsActivity : Activity() {
         sound.addView(vibrationContainer)
 
         val language = section(body, "Typing")
-        languageValue = text(languageName(AppPreferences.initialLanguage(this)), 15f, Color.rgb(35, 44, 64))
+        languageValue = text(languageName(AppPreferences.initialLanguage(this)), 15f, goldColor)
         language.addView(row("Preferred language", "Choose the starting keyboard layout", languageValue) {
             showLanguagePicker()
         })
 
         val setup = section(body, "Keyboard setup")
-        setup.addView(row("Enable or manage keyboards", "Open Android input method settings", null) {
+        setup.addView(row("Enable or manage keyboards", "Open Android input method settings", null, outlined = true) {
             startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
         })
 
@@ -163,33 +177,35 @@ class SettingsActivity : Activity() {
         })
 
         val about = section(body, "About")
-        about.addView(text("Gamal Keyboard", 16f, Color.rgb(35, 44, 64), bold = true).apply {
-            setPadding(dp(16), dp(14), dp(16), dp(3))
+        about.addView(text("Gamal Keyboard", 16f, primaryTextColor, bold = true).apply {
+            setPadding(0, dp(4), 0, dp(3))
         })
-        about.addView(text("© 2026 Gamal Samy", 14f, Color.rgb(102, 112, 133)).apply {
-            setPadding(dp(16), dp(3), dp(16), dp(3))
+        about.addView(text("© 2026 Gamal Samy", 14f, secondaryTextColor).apply {
+            setPadding(0, dp(3), 0, dp(3))
         })
-        about.addView(text("Version ${appVersion()}", 14f, Color.rgb(102, 112, 133)).apply {
-            setPadding(dp(16), dp(3), dp(16), dp(14))
+        about.addView(text("Version ${appVersion()}", 14f, secondaryTextColor).apply {
+            setPadding(0, dp(3), 0, dp(4))
         })
     }
 
     private fun section(parent: LinearLayout, title: String): LinearLayout {
-        parent.addView(text(title, 14f, Color.rgb(89, 109, 255), bold = true).apply {
-            setPadding(dp(3), dp(22), dp(3), dp(8))
-        })
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = dp(15).toFloat()
+                setColor(cardColor)
+                cornerRadius = dp(20).toFloat()
             }
-            elevation = dp(2).toFloat()
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+            addView(text(title, 14f, goldColor, bold = true).apply {
+                setPadding(0, 0, 0, dp(8))
+            })
         }
         parent.addView(card, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
-        ))
+        ).apply {
+            bottomMargin = dp(12)
+        })
         return card
     }
 
@@ -197,21 +213,29 @@ class SettingsActivity : Activity() {
         title: String,
         subtitle: String,
         value: TextView?,
+        outlined: Boolean = false,
         action: () -> Unit
     ): View {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(13), dp(16), dp(13))
+            setPadding(if (outlined) dp(12) else 0, dp(12), if (outlined) dp(12) else 0, dp(12))
             isClickable = true
             isFocusable = true
             setOnClickListener { action() }
+            if (outlined) {
+                background = GradientDrawable().apply {
+                    setColor(Color.TRANSPARENT)
+                    cornerRadius = dp(12).toFloat()
+                    setStroke(dp(1), goldColor)
+                }
+            }
         }
         val labels = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
         }
-        labels.addView(text(title, 15f, Color.rgb(35, 44, 64)))
-        labels.addView(text(subtitle, 12f, Color.rgb(112, 120, 139)))
+        labels.addView(text(title, 16f, primaryTextColor))
+        labels.addView(text(subtitle, 12f, secondaryTextColor))
         container.addView(labels, weightParams())
         if (value != null) container.addView(value)
         return container
@@ -226,16 +250,30 @@ class SettingsActivity : Activity() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(7), dp(13), dp(7))
+            setPadding(0, dp(8), 0, dp(8))
         }
         val labels = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
         }
-        labels.addView(text(title, 15f, Color.rgb(35, 44, 64)))
-        labels.addView(text(subtitle, 12f, Color.rgb(112, 120, 139)))
+        labels.addView(text(title, 16f, primaryTextColor))
+        labels.addView(text(subtitle, 12f, secondaryTextColor))
         container.addView(labels, weightParams())
         container.addView(Switch(this).apply {
             isChecked = checked
+            thumbTintList = ColorStateList(
+                arrayOf(
+                    intArrayOf(android.R.attr.state_checked),
+                    intArrayOf()
+                ),
+                intArrayOf(goldColor, secondaryTextColor)
+            )
+            trackTintList = ColorStateList(
+                arrayOf(
+                    intArrayOf(android.R.attr.state_checked),
+                    intArrayOf()
+                ),
+                intArrayOf(Color.rgb(111, 91, 33), Color.rgb(57, 64, 78))
+            )
             setOnCheckedChangeListener { _, isChecked ->
                 AppPreferences.store(this@SettingsActivity).edit()
                     .putBoolean(preferenceKey, isChecked)
@@ -246,7 +284,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun actionRow(title: String, subtitle: String, action: () -> Unit): View =
-        row(title, subtitle, null, action)
+        row(title, subtitle, null, action = action)
 
     private fun showSoundPackPicker() {
         val packs = SoundManager.packIds()
@@ -265,6 +303,7 @@ class SettingsActivity : Activity() {
             }
             .setNegativeButton("Cancel", null)
             .show()
+            .apply { styleDialog(this) }
     }
 
     private fun showLanguagePicker() {
@@ -283,6 +322,7 @@ class SettingsActivity : Activity() {
             }
             .setNegativeButton("Cancel", null)
             .show()
+            .apply { styleDialog(this) }
     }
 
     private fun soundPackName(packId: String): String = when (packId) {
@@ -326,6 +366,19 @@ class SettingsActivity : Activity() {
     }
 
     private fun weightParams() = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+
+    private fun styleDialog(dialog: AlertDialog) {
+        dialog.window?.decorView?.setBackgroundColor(cardColor)
+        (dialog.findViewById<android.widget.TextView>(android.R.id.alertTitle))
+            ?.setTextColor(primaryTextColor)
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(goldColor)
+        dialog.listView?.let { list ->
+            list.setBackgroundColor(cardColor)
+            for (index in 0 until list.childCount) {
+                (list.getChildAt(index) as? android.widget.TextView)?.setTextColor(primaryTextColor)
+            }
+        }
+    }
 
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density + 0.5f).toInt()

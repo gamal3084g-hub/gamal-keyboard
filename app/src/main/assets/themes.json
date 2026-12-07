@@ -94,5 +94,101 @@
     "keyBackground": "#FFFFFF",
     "keyText": "#17324D",
     "pressedKey": "#90E0EF"
+  },
+  {
+    "id": "blackgold",
+    "name": "Black Gold",
+    "background": { "type": "animated", "colors": ["#0A0A0A", "#1C1408", "#3B2C10"], "animation": "gradient" },
+    "keyBackground": "#1A1409",
+    "keyText": "#F3D48A",
+    "pressedKey": "#D4AF37"
+  },
+  {
+    "id": "goldornament",
+    "name": "Gold Ornament",
+    "background": { "type": "animated", "colors": ["#0B0700", "#2B1D06", "#6B4E12"], "animation": "particles" },
+    "keyBackground": "#120D02",
+    "keyText": "#FFD98A",
+    "pressedKey": "#FFC24B"
+  },
+  {
+    "id": "royal",
+    "name": "Royal Purple",
+    "background": { "type": "gradient", "colors": ["#2E1065", "#4C1D95"], "animation": "gradient" },
+    "keyBackground": "#EDE9FE",
+    "keyText": "#3B0764",
+    "pressedKey": "#A78BFA"
+  },
+  {
+    "id": "neoncity",
+    "name": "Neon City",
+    "background": { "type": "animated", "colors": ["#0F0524", "#2B0B5A", "#052E3B"], "animation": "particles" },
+    "keyBackground": "#160A2E",
+    "keyText": "#7CF7FF",
+    "pressedKey": "#FF2D95"
+  },
+  {
+    "id": "ioslight",
+    "name": "iOS Light",
+    "background": { "type": "solid", "colors": ["#F2F2F7"] },
+    "keyBackground": "#FFFFFF",
+    "keyText": "#1C1C1E",
+    "pressedKey": "#D1D1D6"
+  },
+  {
+    "id": "deepsea",
+    "name": "Deep Sea",
+    "background": { "type": "animated", "colors": ["#021B33", "#04395E", "#0B6E99"], "animation": "particles" },
+    "keyBackground": "#0A2A44",
+    "keyText": "#A5E9FF",
+    "pressedKey": "#38BDF8"
+  },
+  {
+    "id": "sunsetglow",
+    "name": "Sunset Glow",
+    "background": { "type": "animated", "colors": ["#3B0764", "#9D174D", "#F59E0B"], "animation": "gradient" },
+    "keyBackground": "#2A0A2E",
+    "keyText": "#FFE4C7",
+    "pressedKey": "#FB7185"
+  },
+  {
+    "id": "matrix",
+    "name": "Matrix",
+    "background": { "type": "solid", "colors": ["#04120A"], "animation": "scroll" },
+    "keyBackground": "#0B2416",
+    "keyText": "#6EE7A8",
+    "pressedKey": "#22C55E"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "background": { "type": "gradient", "colors": ["#2A1B12", "#4B2E1E"], "animation": "gradient" },
+    "keyBackground": "#F5E9DC",
+    "keyText": "#3B2417",
+    "pressedKey": "#C08552"
+  },
+  {
+    "id": "ice",
+    "name": "Ice",
+    "background": { "type": "gradient", "colors": ["#0B4A6F", "#7DD3FC"], "animation": "gradient" },
+    "keyBackground": "#F0F9FF",
+    "keyText": "#0C4A6E",
+    "pressedKey": "#38BDF8"
+  },
+  {
+    "id": "rosegold",
+    "name": "Rose Gold",
+    "background": { "type": "animated", "colors": ["#4A1D2E", "#9F5F6F", "#E8B4B8"], "animation": "gradient" },
+    "keyBackground": "#2B0F1A",
+    "keyText": "#FFE4E6",
+    "pressedKey": "#FB7185"
+  },
+  {
+    "id": "sky",
+    "name": "Sky",
+    "background": { "type": "gradient", "colors": ["#1E3A8A", "#38BDF8"], "animation": "gradient" },
+    "keyBackground": "#EFF6FF",
+    "keyText": "#1E3A8A",
+    "pressedKey": "#93C5FD"
   }
 ]

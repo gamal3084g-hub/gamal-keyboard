@@ -5,6 +5,9 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -17,28 +20,33 @@ import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 
 class ThemePickerActivity : Activity() {
+    private val backgroundColor = Color.rgb(11, 15, 26)
+    private val cardColor = Color.rgb(20, 26, 42)
+    private val goldColor = Color.rgb(212, 175, 55)
+    private val secondaryTextColor = Color.rgb(154, 164, 178)
+    private val primaryTextColor = Color.WHITE
     private val previewViews = mutableMapOf<String, TextView>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.rgb(16, 21, 34)
-        window.navigationBarColor = Color.rgb(16, 21, 34)
+        window.statusBarColor = backgroundColor
+        window.navigationBarColor = backgroundColor
         val outer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(20))
-            setBackgroundColor(Color.rgb(245, 246, 250))
+            setBackgroundColor(backgroundColor)
         }
         outer.addView(TextView(this).apply {
             text = "Choose a theme"
             textSize = 25f
-            setTextColor(Color.rgb(23, 32, 54))
+            setTextColor(primaryTextColor)
             setTypeface(typeface, Typeface.BOLD)
             setPadding(0, 0, 0, dp(5))
         })
         outer.addView(TextView(this).apply {
             text = "Preview and apply instantly"
             textSize = 14f
-            setTextColor(Color.rgb(102, 112, 133))
+            setTextColor(secondaryTextColor)
             setPadding(0, 0, 0, dp(14))
         })
 
@@ -50,7 +58,7 @@ class ThemePickerActivity : Activity() {
         ThemeManager.themes(this).forEach { theme ->
             grid.addView(themeCard(theme), GridLayout.LayoutParams().apply {
                 width = 0
-                height = dp(148)
+                height = dp(168)
                 columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
                 setMargins(dp(4), dp(4), dp(4), dp(4))
             })
@@ -72,9 +80,9 @@ class ThemePickerActivity : Activity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = dp(13).toFloat()
-                setStroke(dp(if (selected) 2 else 1), if (selected) Color.rgb(89, 109, 255) else Color.rgb(226, 230, 238))
+                setColor(cardColor)
+                cornerRadius = dp(18).toFloat()
+                setStroke(dp(if (selected) 2 else 1), if (selected) goldColor else Color.rgb(39, 49, 68))
             }
             setPadding(dp(7), dp(7), dp(7), dp(7))
             isClickable = true
@@ -124,12 +132,12 @@ class ThemePickerActivity : Activity() {
         })
         card.addView(preview, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(90)
+            dp(110)
         ))
         val label = TextView(this).apply {
-            text = theme.name + if (selected) "  ✓" else ""
+            text = themeLabel(theme.name, selected)
             textSize = 13f
-            setTextColor(Color.rgb(35, 44, 64))
+            setTextColor(primaryTextColor)
             setPadding(dp(4), dp(7), dp(2), 0)
         }
         previewViews[theme.id] = label
@@ -140,9 +148,21 @@ class ThemePickerActivity : Activity() {
     private fun refreshSelection() {
         val selectedId = AppPreferences.store(this).getString(AppPreferences.THEME_ID, null)
         ThemeManager.themes(this).forEach { theme ->
-            previewViews[theme.id]?.text = theme.name + if (theme.id == selectedId) "  ✓" else ""
+            previewViews[theme.id]?.text = themeLabel(theme.name, theme.id == selectedId)
         }
         recreate()
+    }
+
+    private fun themeLabel(name: String, selected: Boolean): CharSequence {
+        if (!selected) return name
+        val label = SpannableString("$name  ✓")
+        label.setSpan(
+            ForegroundColorSpan(goldColor),
+            name.length + 2,
+            label.length,
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        return label
     }
 
     private fun dp(value: Int): Int =
